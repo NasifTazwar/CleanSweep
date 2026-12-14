@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanSweep prototype v1</title>
+<meta name="claude:search" content="Click-dummy of CleanSweep, a mobile app prototype that times a 60-second dry-wipe cleanup after a beard trim in a shared bathroom. Four screens: start trim, 60-second sweep checklist, basin check, and sink-ready result. Looks like a phone-sized app with a teal accent. Also called a wireframe or course prototype.">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#16292e;--mut:#5b6e73;--acc:#0f766e;--accl:#d9f1ee;--warn:#b45309;--line:#d5dfe1}
+@media(prefers-color-scheme:dark){:root{--bg:#10191b;--card:#1a2528;--ink:#e8f1f2;--mut:#95a9ad;--acc:#2dd4bf;--accl:#173b38;--warn:#fbbf24;--line:#2c3b3f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{width:100%;max-width:380px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:0 0 10px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px 18px 18px;min-height:600px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:6px}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+h1{font-size:22px;margin:8px 0 4px}
+p.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+.big{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:18px 0}
+.btn{border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:600;background:var(--acc);color:#fff;width:100%;cursor:pointer;margin-top:auto}
+@media(prefers-color-scheme:dark){.btn{color:#062b27}}
+.btn.sec{background:var(--accl);color:var(--ink);margin-top:8px}
+.btn+.btn{margin-top:8px}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;margin-top:10px;cursor:pointer}
+.chk{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;cursor:pointer;text-align:left;background:transparent;color:inherit;width:100%;font:inherit}
+.chk .b{width:24px;height:24px;border-radius:7px;border:2px solid var(--acc);flex:none;display:grid;place-items:center;font-size:15px;color:#fff}
+.chk.done{background:var(--accl)}.chk.done .b{background:var(--acc)}
+.ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;background:var(--accl);color:var(--acc)}
+.pill.use{background:#fde8c8;color:var(--warn)}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cmp{display:flex;gap:10px;margin:8px 0 14px}.cmp div{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.cmp b{display:block;font-size:26px}.cmp span{font-size:12px;color:var(--mut)}
+.fake{font-size:11px;color:var(--mut);margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="note">CleanSweep click-dummy · prototype v1 · data is not saved or sent anywhere</p>
+<div class="phone">
+ <div class="top"><span>CleanSweep · WG Südstraße (demo)</span><span class="dots"><i id="d1" class="on"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i></span></div>
+
+ <section class="screen on" id="s1">
+  <h1>Trim time</h1><p class="sub">Start when you start trimming. We time trim and cleanup separately.</p>
+  <div class="big" id="trimClock">00:00</div>
+  <p class="sub" style="text-align:center" id="s1hint">Basin status: <span class="pill">CLEAN</span></p>
+  <button class="btn" id="b1">Start Trim</button>
+ </section>
+
+ <section class="screen" id="s2">
+  <h1>60-second sweep</h1><p class="sub">Dry-wipe before you rinse. Tap each step when done.</p>
+  <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="t" id="sweepClock">60</div></div>
+  <button class="chk" data-step><span class="b"></span>Dry-wipe basin rim and bowl into the bin</button>
+  <button class="chk" data-step><span class="b"></span>Wipe tap and the area around it</button>
+  <button class="chk" data-step><span class="b"></span>Lift and clear the drain stopper</button>
+  <button class="btn" id="b2">Finish Cleanup Now</button>
+  <button class="lnk" id="skip">Skip sweep (logged)</button>
+ </section>
+
+ <section class="screen" id="s3">
+  <h1>Sink check</h1><p class="sub">Look at the three spots flatmates notice first.</p>
+  <button class="chk" data-chk><span class="b"></span>Basin rim and bowl: no visible hairs</button>
+  <button class="chk" data-chk><span class="b"></span>Tap and surfaces: no hairs</button>
+  <button class="chk" data-chk><span class="b"></span>Drain stopper: clear</button>
+  <button class="chk" id="obs"><span class="b"></span>Trial only: flatmate observer confirms (simulated)</button>
+  <button class="btn" id="b3">Mark Basin Spotless</button>
+  <p class="fake">No photos are taken or stored.</p>
+ </section>
+
+ <section class="screen" id="s4">
+  <h1 id="resTitle">Sink ready</h1><p class="sub" id="resSub">Your flatmates can see the basin is clean.</p>
+  <div class="cmp"><div><b id="rTrim">–</b><span>trim</span></div><div><b id="rClean">–</b><span>cleanup</span></div></div>
+  <div class="row"><span>Basin status</span><span class="pill" id="stPill">CLEAN</span></div>
+  <div class="row"><span>Flatmate Lena</span><span class="pill">in room</span></div>
+  <div class="row"><span>Flatmate Tim</span><span class="pill">out</span></div>
+  <div class="row"><span>WG clean streak</span><b>4 days</b></div>
+  <p class="fake">Flatmates, streak and status are hard-coded for the demo.</p>
+  <button class="btn" id="b4">Start My Trim</button>
+ </section>
+</div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cur=1,trimStart=0,trimSec=0,cleanSec=0,sweepStart=0,tT,sT,skipped=false;
+function show(n){cur=n;for(var i=1;i<=4;i++){$('s'+i).classList.toggle('on',i==n);$('d'+i).classList.toggle('on',i<=n)}}
+function mmss(s){s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+var started=false;
+$('b1').onclick=function(){
+ if(!started){started=true;trimStart=Date.now();$('b1').textContent='Finish Trim → Start 60s Sweep';$('s1hint').innerHTML='Basin status: <span class="pill use">IN USE</span>';
+  tT=setInterval(function(){$('trimClock').textContent=mmss((Date.now()-trimStart)/1000)},250);return}
+ clearInterval(tT);trimSec=(Date.now()-trimStart)/1000;started=false;startSweep()};
+function startSweep(){skipped=false;document.querySelectorAll('[data-step]').forEach(function(e){e.classList.remove('done');e.querySelector('.b').textContent=''});
+ sweepStart=Date.now();show(2);clearInterval(sT);
+ sT=setInterval(function(){var el=(Date.now()-sweepStart)/1000,left=Math.max(0,60-el);$('sweepClock').textContent=Math.ceil(left);$('arc').style.strokeDashoffset=414.7*(el/60>1?1:el/60);if(left<=0){clearInterval(sT);$('sweepClock').textContent='0'}},200)}
+document.querySelectorAll('[data-step],[data-chk],#obs').forEach(function(e){e.onclick=function(){e.classList.toggle('done');e.querySelector('.b').textContent=e.classList.contains('done')?'✓':''}});
+$('b2').onclick=function(){clearInterval(sT);cleanSec=(Date.now()-sweepStart)/1000;resetChecks();show(3)};
+$('skip').onclick=function(){clearInterval(sT);skipped=true;cleanSec=0;finish()};
+function resetChecks(){document.querySelectorAll('[data-chk],#obs').forEach(function(e){e.classList.remove('done');e.querySelector('.b').textContent=''})}
+$('b3').onclick=function(){var ok=document.querySelectorAll('[data-chk].done').length===3;
+ if(!ok){$('b3').textContent='Check all three spots first';setTimeout(function(){$('b3').textContent='Mark Basin Spotless'},1400);return}finish()};
+function finish(){
+ $('rTrim').textContent=mmss(trimSec);
+ if(skipped){$('resTitle').textContent='Sweep skipped';$('resSub').textContent='Logged as skipped. Flatmates see the basin as unchecked.';$('rClean').textContent='skipped';$('stPill').textContent='UNCHECKED';$('stPill').className='pill use'}
+ else{var fast=cleanSec<=60;$('resTitle').textContent=fast?'Sink ready':'Sink clean, a bit over 60 s';$('resSub').textContent='Your flatmates can see the basin is clean.';$('rClean').textContent=Math.round(cleanSec)+' s';$('stPill').textContent='CLEAN';$('stPill').className='pill'}
+ show(4)}
+$('b4').onclick=function(){$('trimClock').textContent='00:00';$('b1').textContent='Start Trim';$('s1hint').innerHTML='Basin status: <span class="pill">CLEAN</span>';show(1)};
+})();
+</script>
+</body>
+</html>
